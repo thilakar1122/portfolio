@@ -133,7 +133,7 @@
 
   /* ---------- contact form ---------- */
   const form = $("#contactForm"), status = $("#formStatus"), send = $("#sendBtn"), cfg = S.form;
-  const ready = cfg.provider === "formsubmit" || (cfg.provider === "formspree" && cfg.formspreeId) || (cfg.provider === "emailjs" && Object.values(cfg.emailjs).every(Boolean));
+  const ready = cfg.provider === "vercel" || cfg.provider === "formsubmit" || (cfg.provider === "formspree" && cfg.formspreeId) || (cfg.provider === "emailjs" && Object.values(cfg.emailjs).every(Boolean));
   if (!ready) send.textContent = "Open in email app";
   const validate = f => {
     const v = f.value.trim();
@@ -155,20 +155,23 @@
     send.disabled = true; send.textContent = "Sending…"; status.textContent = "";
     try {
       const json = { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" } };
-      const r = cfg.provider === "formsubmit"
+      const r = cfg.provider === "vercel"
+        ? await fetch("/api/contact", { ...json, body: JSON.stringify(data) })
+        : cfg.provider === "formsubmit"
         ? await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(cfg.formsubmitTo || S.email)}`, { ...json, body: JSON.stringify({ ...data, _subject: `Portfolio: ${data.subject}`, _replyto: data.email, _template: "table", _captcha: "false" }) })
         : cfg.provider === "formspree"
         ? await fetch(`https://formspree.io/f/${cfg.formspreeId}`, { ...json, body: JSON.stringify(data) })
         : await fetch("https://api.emailjs.com/api/v1.0/email/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ service_id: cfg.emailjs.serviceId, template_id: cfg.emailjs.templateId, user_id: cfg.emailjs.publicKey, template_params: data }) });
       const res = cfg.provider === "emailjs" ? {} : await r.json().catch(() => ({}));
       if (/activat/i.test(res.message || "")) throw new Error("activation");
-      if (!r.ok || String(res.success) === "false" || res.ok === false) throw new Error(res.message || "failed");
+      if (!r.ok || String(res.success) === "false" || res.ok === false) throw new Error(res.message || res.error || "failed");
       form.reset(); fields.forEach(f => f.removeAttribute("aria-invalid"));
       status.textContent = `Thanks, ${data.name.split(" ")[0]}. Your message has been sent and I'll reply to ${data.email}.`;
     } catch (err) {
+      if (cfg.provider === "vercel" && /not-configured|send-failed/.test(err.message)) console.warn("Contact form:", err.message, "- check GMAIL_USER and GMAIL_APP_PASSWORD in Vercel and redeploy.");
       status.textContent = err.message === "activation"
         ? `Not delivered yet: this contact form is waiting to be activated. Please email ${S.email} directly for now.`
-        : `Message not sent. Check your connection and try again, or email ${S.email}.`;
+        : `Message not sent. Please try again in a moment, or email ${S.email}.`;
     }
     send.disabled = false; send.textContent = "Send message";
   };

@@ -17,10 +17,11 @@ window.SITE = {
   social: { github: "", linkedin: "" },  // full URLs
   github: { username: "", showContributions: true },
   form: {
-    /* "formsubmit": no account needed. The first message sends an activation email to
-       `email` above (or formsubmitTo); click "Activate Form" once and later messages arrive in your inbox.
-       Other options: "formspree" (set formspreeId) or "emailjs" (set the three keys). "" = open the visitor's email app. */
-    provider: "formsubmit",
+    /* "vercel": the form posts to api/contact.js on your own Vercel deployment, which sends it through your Gmail
+       (set GMAIL_USER and GMAIL_APP_PASSWORD in Vercel's environment variables).
+       Other options: "formsubmit" (no account, one-time activation email), "formspree" (set formspreeId)
+       or "emailjs" (set the three keys). "" = open the visitor's email app. */
+    provider: "vercel",
     formsubmitTo: "",                    // optional: the random alias FormSubmit gives you after activation, to hide your address
     formspreeId: "",
     emailjs: { serviceId: "", templateId: "", publicKey: "" }
