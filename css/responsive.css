@@ -1,0 +1,30 @@
+@media (max-width:1099px){
+  #navLinks{position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;padding:.75rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);visibility:hidden;opacity:0;transform:translateY(-8px);transition:.25s;max-height:calc(100dvh - 100px);overflow:auto}
+  #navLinks.open{visibility:visible;opacity:1;transform:none}
+  #navLinks a{padding:.75rem 1rem;font-size:1rem}
+  #navLinks .menu-resume{display:block}
+  .nav-resume{display:none!important}
+  .brand{margin-right:auto}
+  #menuBtn{display:grid}
+}
+@media (max-width:900px){
+  .tilt{grid-template-columns:minmax(0,1fr)}
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-note,.hero-foot{display:none}
+  .hero-photo{height:clamp(320px,52svh,520px)}
+}
+@media (max-width:600px){
+  .about-points{grid-template-columns:minmax(0,1fr)}
+  .tilt{padding:.9rem}
+  .duration{margin-left:0;width:100%}
+  .timeline{padding-left:1.75rem}
+  .marker{left:calc(-1.25rem - 8px)}
+  .card{padding:1.15rem}
+  .hero .actions .btn.dark{flex:1 1 100%}
+  .hero{padding-top:6rem}
+  .chip small{display:none}
+  .scroll-cue{display:none}
+}
+@media (hover:none),(pointer:coarse){#cursor{display:none}}

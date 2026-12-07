@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thilakar | React Developer</title>
+<meta name="description" content="Thilakar is a React developer with over 3 years of experience building fast, responsive web apps, live tracking dashboards and IoT interfaces.">
+<meta name="theme-color" content="#f9f6ed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thilakar | React Developer">
+<meta property="og:description" content="React developer building fast, responsive web apps and real-time dashboards.">
+<!-- After deploying, add og:url, og:image (1200x630 PNG) and a canonical link with your real domain. -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Thilakar","jobTitle":"React Developer","email":"mailto:thilakarp0@gmail.com","worksFor":{"@type":"Organization","name":"KritiLabs Technologies"},"alumniOf":"Misrimal Navajee Munoth Jain Engineering College"}</script>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/skills.css">
+<link rel="stylesheet" href="css/projects.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/responsive.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><svg class="mono" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M18 20H46M32 20V47"/><circle cx="47" cy="47" r="5"/></svg><p><span id="loadNum">0</span>%</p><div class="load-track"><i id="loadBar"></i></div></div>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div><div id="cursor" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#home" aria-label="Thilakar, home"><svg class="mono" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M18 20H46M32 20V47"/><circle cx="47" cy="47" r="5"/></svg><span data-text="name">Thilakar</span></a>
+  <nav id="navLinks" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="menu-resume" data-resume href="assets/resume.pdf">Download resume</a></nav>
+  <a class="btn dark magnetic nav-resume" data-resume href="assets/resume.pdf" download>Download resume</a>
+  <button id="themeBtn" class="icon-btn" aria-label="Switch theme"><i data-lucide="sun-moon"></i><span class="fallback-icon" aria-hidden="true">◐</span></button>
+  <button id="menuBtn" class="icon-btn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</header>
+
+<main id="main">
+<section id="home" class="hero">
+  <div class="hero-copy wrap">
+    <p class="hero-kicker hero-fade"><span data-text="name">Thilakar</span> <span aria-hidden="true">·</span> <span data-text="role">React Developer</span></p>
+    <h1 id="headline"><span data-text="headline">Building thoughtful</span> <span class="accent" data-text="headlineAccent">digital experiences.</span></h1>
+    <p class="lead hero-fade" data-text="tagline">Fast, accessible React interfaces for real-time dashboards, IoT platforms and the people who use them.</p>
+    <div class="actions hero-fade">
+      <a class="btn dark magnetic" href="#projects">Explore my work <span aria-hidden="true">→</span></a>
+      <a class="btn plain" href="#about"><span class="btn-dot" aria-hidden="true">▶</span>About me</a>
+    </div>
+  </div>
+
+  <div class="hero-stage">
+    <svg class="orbit" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="500" cy="150" rx="496" ry="146"/></svg>
+    <img class="hero-photo" data-hero-photo src="assets/images/thilakar-hero.webp" alt="Black-and-white portrait of Thilakar" width="1000" height="1058" fetchpriority="high">
+    <ul class="orbit-chips" aria-hidden="true">
+      <li class="chip c1"><span class="chip-ico"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="" width="20" height="20"></span><span><b>React.js</b><small>Component architecture</small></span></li>
+      <li class="chip c2"><span class="chip-ico"><i data-lucide="radio"></i></span><span><b>Real-time</b><small>Live updates over WebSocket</small></span></li>
+      <li class="chip c3"><span class="chip-ico"><i data-lucide="map"></i></span><span><b>Live maps</b><small>Leaflet.js tracking views</small></span></li>
+      <li class="chip c4"><span class="chip-ico"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/redux/redux-original.svg" alt="" width="20" height="20"></span><span><b>State</b><small>Redux and Context API</small></span></li>
+      <li class="chip c5"><span class="chip-ico"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="20" height="20"></span><span><b>Tailwind CSS</b><small>Responsive dashboards</small></span></li>
+    </ul>
+  </div>
+
+  <aside class="hero-note note-l hero-fade">
+    <span class="note-ico" aria-hidden="true"><i data-lucide="pen-tool"></i></span>
+    <strong>Turn designs into interfaces.</strong>
+    <p>Figma mockups to responsive, reusable React components.</p>
+  </aside>
+  <aside class="hero-note note-r hero-fade">
+    <span class="note-stack" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="20" height="20"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="" width="20" height="20"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="20" height="20"></span>
+    <strong>Live data, on any screen.</strong>
+    <p>Dashboards and maps that stay in sync in real time.</p>
+  </aside>
+
+  <div class="hero-foot foot-l hero-fade" data-available>
+    <p><span class="pulse"></span>Open to opportunities</p>
+    <small><span data-text="role">React Developer</span> at <span data-text="company">KritiLabs Technologies</span></small>
+  </div>
+  <div class="hero-foot foot-r hero-fade" aria-hidden="true">
+    <span>✦</span>
+    <small>Clean code.<br>Fast interfaces.</small>
+  </div>
+</section>
+
+<section id="about" class="wrap section">
+  <h2 class="reveal">About me</h2>
+  <div class="about-grid">
+    <article class="card about-main reveal">
+      <p class="about-lead" data-text="about.summary"></p>
+      <p class="about-body" data-text="about.detail"></p>
+      <h3 class="about-sub">What I bring</h3>
+      <ul class="about-points" id="aboutPoints"></ul>
+      <div class="actions"><a class="btn primary" data-resume href="assets/resume.pdf">Download resume</a><a class="btn ghost" href="#contact">Contact me</a></div>
+    </article>
+    <aside class="card about-facts reveal" aria-labelledby="factsTitle">
+      <h3 id="factsTitle">At a glance</h3>
+      <dl id="aboutFacts"></dl>
+    </aside>
+  </div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section id="skills" class="section toolkit" aria-labelledby="skills-title">
+  <div class="wrap">
+    <header class="tk-intro">
+      <p class="eyebrow reveal">My toolkit</p>
+      <h2 id="skills-title" class="reveal">Tools behind the work.</h2>
+      <p class="tk-lead reveal">The technologies I work with to build responsive interfaces, real-time applications, and scalable digital experiences.</p>
+    </header>
+
+    <div class="tk-head"><h3 class="tk-label">Core expertise</h3></div>
+    <div class="tk-grid" id="tkCore"></div>
+
+    <div class="tk-head"><h3 class="tk-label">Technology ecosystem</h3><p class="tk-hint">Hover or focus a card to see it in action.</p></div>
+    <div class="tk-grid" id="tkStack"></div>
+
+    <div class="tk-head"><h3 class="tk-label">In practice</h3></div>
+    <div class="tk-grid"><div class="panel tk-anim"><ol class="tk-practice" id="tkPractice"></ol></div></div>
+  </div>
+</section>
+
+<section id="experience" class="wrap section">
+  <h2 class="reveal">Experience</h2>
+  <div class="timeline" id="timeline"><span class="line" aria-hidden="true"><i id="lineFill"></i></span></div>
+</section>
+
+<section id="projects" class="section">
+  <div class="wrap">
+    <header class="pj-intro reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>Featured projects</h2>
+    </header>
+    <div id="projectTrack"></div>
+    <div class="pj-all">
+      <div class="pj-all-head">
+        <div><p class="eyebrow">Everything I've built</p><h3>All projects</h3></div>
+        <div class="filters" id="projectFilters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <div id="projectGroups"></div>
+    </div>
+  </div>
+  <noscript><p class="wrap">Enable JavaScript to see projects, or download the resume.</p></noscript>
+</section>
+
+<section id="github" class="wrap section"><h2>On GitHub</h2><div id="ghBody"></div></section>
+
+<section id="education" class="wrap section"><h2 class="reveal">Education and certifications</h2><div class="grid3" id="eduGrid"></div></section>
+
+<section id="contact" class="section contact">
+  <svg class="route" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path class="route-path" pathLength="1" d="M0 170C180 170 200 40 400 60S620 190 800 120 1020 20 1200 40"/></svg>
+  <div class="wrap">
+    <h2 class="giant reveal">Let's Build Something Extraordinary.</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="email"><a data-mail data-text="email" href="mailto:thilakarp0@gmail.com">thilakarp0@gmail.com</a></p>
+        <button class="btn ghost" id="copyEmail">Copy email</button>
+        <p class="social"><a data-link="social.github" target="_blank" rel="noopener">GitHub</a><a data-link="social.linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
+        <p data-text="location"></p>
+        <p data-available><span class="pulse"></span>Available for opportunities</p>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="field"><input id="name" name="name" type="text" placeholder=" " autocomplete="name" aria-describedby="nameError" required><label for="name">Name</label><p class="error" id="nameError" aria-live="polite"></p></div><div class="field"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" aria-describedby="emailError" required><label for="email">Email</label><p class="error" id="emailError" aria-live="polite"></p></div><div class="field"><input id="subject" name="subject" type="text" placeholder=" " autocomplete="off" aria-describedby="subjectError" required><label for="subject">Subject</label><p class="error" id="subjectError" aria-live="polite"></p></div><div class="field"><textarea id="message" name="message" rows="5" placeholder=" " aria-describedby="messageError" required></textarea><label for="message">Message</label><p class="error" id="messageError" aria-live="polite"></p></div>
+        <input class="sr" name="_gotcha" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <button class="btn primary" id="sendBtn" type="submit">Send message</button>
+        <p id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Back to home"><svg class="mono" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M18 20H46M32 20V47"/><circle cx="47" cy="47" r="5"/></svg></a>
+    <nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    <p class="social"><a data-mail href="mailto:thilakarp0@gmail.com">Email</a><a data-link="social.github" target="_blank" rel="noopener">GitHub</a><a data-link="social.linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p>© <span id="year"></span> Designed &amp; Developed by <span data-text="name">Thilakar</span></p>
+    <button class="btn ghost" id="toTop">Back to top</button>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="modalTitle"><button class="btn ghost close" data-close>Close</button><div class="modal-content"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/projects.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/skills.js"></script>
+<script defer src="js/animations.js"></script>
+</body>
+</html>

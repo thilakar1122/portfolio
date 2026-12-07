@@ -1,0 +1,226 @@
+/* ===== Skills: technology showcase =====
+   Uses the global tokens (--bg, --surface, --text, --muted, --border, --violet, --cyan, --serif, --mono).
+   Every card sets --brand. Animations use transform/opacity (plus a few small SVG stroke offsets). */
+
+.toolkit{--gap:24px;--pad:28px;--grid-line:color-mix(in srgb,var(--border) 60%,transparent);position:relative;isolation:isolate}
+.toolkit::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:56px 56px;background-position:center top;
+  -webkit-mask-image:radial-gradient(75% 55% at 50% 45%,#000 20%,transparent 80%);mask-image:radial-gradient(75% 55% at 50% 45%,#000 20%,transparent 80%)}
+
+/* intro */
+.tk-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--gap);align-items:end}
+.tk-intro .eyebrow{grid-column:1/-1;margin-bottom:var(--s2)}
+.tk-intro h2{margin:0}
+.tk-lead{color:var(--muted);font-size:1.05rem;max-width:44ch;padding-bottom:.6rem}
+.tk-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin:calc(var(--s4) * 1.4) 0 var(--s3);padding-top:var(--s3);border-top:1px solid var(--border)}
+.tk-label{font:700 .72rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0}
+.tk-hint{font-size:.8rem;color:var(--muted)}
+.tk-num{font:500 .75rem var(--mono);color:var(--cyan);letter-spacing:.05em}
+
+/* 12-column bento */
+.tk-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);grid-auto-flow:row dense}
+
+/* icons */
+.tk-icon{position:relative;width:24px;height:24px;flex:none;display:grid;place-items:center}
+.tk-icon>*{grid-area:1/1}
+.tk-icon img{width:100%;height:100%;object-fit:contain}
+.tk-icon svg{width:80%;height:80%;color:var(--brand,var(--cyan));stroke-width:1.75}
+.tk-icon svg+b{display:none}
+.tk-icon b{font:600 .8rem var(--mono);color:var(--brand,var(--cyan))}
+[data-theme="dark"] .tk-icon img[src*="express"]{filter:invert(1)}
+
+/* ---------- shared card ---------- */
+.bx{position:relative;display:flex;flex-direction:column;min-width:0;padding:var(--pad);border:1px solid var(--border);border-radius:20px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--surface) 96%,transparent),color-mix(in srgb,var(--surface) 82%,transparent));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),0 1px 2px #1b24200a,0 20px 40px -34px #1b242066;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .6s cubic-bezier(.2,.7,.2,1),translate .5s cubic-bezier(.2,.7,.2,1),opacity .6s ease,box-shadow .35s ease,border-color .35s ease;
+  outline-offset:4px}
+.bx.tilting{transition:transform .12s linear,translate .5s cubic-bezier(.2,.7,.2,1),opacity .6s ease,box-shadow .35s ease,border-color .35s ease}
+[data-theme="dark"] .bx{box-shadow:inset 0 1px 0 #ffffff0d,0 20px 40px -30px #000c}
+/* border illumination that follows the cursor */
+.bx::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),var(--brand),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s}
+.bx:is(:hover,:focus-visible)::before{opacity:.85}
+.bx:is(:hover,:focus-visible){border-color:color-mix(in srgb,var(--brand) 30%,var(--border));box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),0 2px 4px #1b24200d,0 30px 50px -30px color-mix(in srgb,var(--brand) 45%,#1b242099)}
+.bx:focus-visible{outline:2px solid var(--cyan)}
+
+/* entrance (no layout shift: opacity + translate only) */
+.js .tk-anim{opacity:0;translate:0 22px}
+.tk-anim.in{opacity:1;translate:0 0;transition-delay:calc(var(--i,0) * 70ms)}
+.tk-anim.in.done{transition-delay:0s}
+.bx.in.done:is(:hover,:focus-visible){translate:0 -4px}
+
+/* visual stage: edge-to-edge media area at the top of a card */
+.viz{position:relative;overflow:hidden;margin:calc(var(--pad) * -1) calc(var(--pad) * -1) 20px;height:112px;border-radius:19px 19px 0 0;border-bottom:1px solid var(--border);
+  background:radial-gradient(80% 90% at 50% 0%,color-mix(in srgb,var(--brand) 9%,transparent),transparent 70%),
+    linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/16px 16px,var(--surface-2)}
+.viz>svg{width:100%;height:100%;display:block;opacity:.86;transition:opacity .4s}
+.bx:is(:hover,:focus-visible) .viz>svg{opacity:1}
+
+/* ---------- core expertise ---------- */
+.core-card{grid-column:span 4}
+.core-card .viz{height:212px}
+.core-title{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;margin-bottom:.7rem}
+.core-icons{display:flex;gap:.5rem}
+.core-icons .tk-icon{width:26px;height:26px}
+.core-title h4{font:600 clamp(1.4rem,2vw,1.75rem)/1.1 var(--serif);letter-spacing:-.03em;margin:0;white-space:nowrap}
+.core-card>p{color:var(--muted);font-size:.93rem;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto;padding-top:var(--s3)}
+.tags li{font:500 .7rem var(--mono);padding:.3rem .6rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 30%,var(--border));background:color-mix(in srgb,var(--brand) 7%,var(--surface));color:var(--text)}
+
+/* JavaScript editor (always dark, like a real editor) */
+.code{height:100%;display:flex;flex-direction:column;background:#121813;color:#dfe6dc;font:400 .72rem/1.75 var(--mono)}
+.code-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #ffffff12;color:#8a968d;font-size:.66rem}
+.code-bar i{width:8px;height:8px;border-radius:50%;background:#ffffff1f}
+.code-bar span{margin-left:8px}
+.code pre{flex:1;margin:0;padding:12px 16px;overflow:hidden;white-space:pre}
+.code .ln-row{display:block;min-height:1.75em}
+.code .k{color:#9fd3a8}.code .v{color:#dfe6dc}.code .f{color:#8cc0ec}.code .s{color:#e6c07b}.code .p{color:#8a968d}.code .t{color:#e8957f}
+.caret{display:inline-block;width:7px;height:1.1em;margin-left:1px;vertical-align:-.2em;background:#9fd3a8;animation:vz-blink 1s steps(1) infinite}
+.code-out{position:relative;height:30px;padding:0 16px;border-top:1px solid #ffffff12;font-size:.68rem}
+.code-out span{position:absolute;left:16px;top:50%;translate:0 -50%;opacity:0;transition:opacity .3s,translate .3s}
+.code-out .run{color:#8a968d}.code-out .ok{color:#9fd3a8}
+.code.is-run .run{opacity:1}
+.code.is-ok .run{opacity:0;translate:0 -110%}
+.code.is-ok .ok{opacity:1}
+
+/* ---------- ecosystem panels ---------- */
+.panel{grid-column:span 12;min-width:0;display:flex;flex-direction:column;padding:var(--pad);border:1px solid var(--border);border-radius:24px;
+  background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:translate .6s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.panel.half{grid-column:span 6}
+.panel-head{display:flex;gap:.9rem;align-items:baseline;margin-bottom:var(--s3)}
+.panel-head h4{font:600 1.25rem/1.2 var(--serif);letter-spacing:-.025em;margin:0 0 .25rem}
+.panel-head p{color:var(--muted);font-size:.85rem;max-width:52ch}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:1fr;gap:var(--gap)}
+.tiles[data-n="1"]{--cols:1}.tiles[data-n="2"]{--cols:2}.tiles[data-n="3"]{--cols:3}.tiles[data-n="4"]{--cols:4}.tiles[data-n="5"]{--cols:5}.tiles[data-n="6"]{--cols:6}
+.tile{--pad:20px}
+.tile .viz{height:104px}
+.tile-name{display:flex;align-items:center;gap:.55rem}
+.tile-name h5{font:600 .92rem/1.25 var(--body);margin:0}
+.tile-note{margin-top:.35rem;font-size:.76rem;line-height:1.45;color:var(--muted)}
+
+/* in practice */
+.tk-practice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap)}
+.practice-item{display:flex;flex-direction:column;gap:.4rem;padding:var(--s3) 0;border-top:1px solid var(--border)}
+.practice-item:nth-child(-n+3){border-top:0;padding-top:0}
+.practice-item h4{font-size:1rem;font-weight:600;margin:.1rem 0 0}
+.practice-item p{color:var(--muted);font-size:.86rem;max-width:42ch}
+.practice-item .with{margin-top:auto;font:.7rem var(--mono);color:var(--cyan)}
+
+/* ---------- SVG vocabulary ---------- */
+.viz{--line:color-mix(in srgb,var(--muted) 42%,transparent)}
+.viz .ln{fill:none;stroke:var(--line);stroke-width:1.3}
+.viz .dash{stroke-dasharray:3 4}
+.viz .br{fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.viz .orbit-line{stroke-width:1.4;opacity:.55}
+.viz .bf{fill:var(--brand)}
+.viz .bf2{fill:color-mix(in srgb,var(--brand) 50%,transparent)}
+.viz .bs{fill:color-mix(in srgb,var(--brand) 16%,var(--surface));stroke:color-mix(in srgb,var(--brand) 50%,transparent);stroke-width:1}
+.viz .nd{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.viz .mt{fill:color-mix(in srgb,var(--muted) 35%,transparent)}
+.viz .gd{fill:color-mix(in srgb,var(--brand) 8%,transparent)}
+.viz .hole{fill:var(--surface)}
+.viz .check{fill:none;stroke:var(--surface);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.viz .anchor{stroke:var(--brand)}
+.viz .cursor{fill:var(--text);stroke:var(--surface);stroke-width:1}
+.viz .tx{font:500 7px var(--mono);fill:var(--muted)}
+.viz .tb{font:700 7px var(--mono);fill:var(--surface)}
+.viz .tx-b{font:700 11px var(--mono);fill:var(--brand)}
+.viz .code-t{font:500 8px var(--mono);fill:var(--text)}
+.viz .c{transform-box:fill-box;transform-origin:center}
+.viz .l{transform-box:fill-box;transform-origin:left center}
+.viz .r{opacity:0;transition:opacity .45s}
+.bx:is(:hover,:focus-visible) .viz .r{opacity:1}
+
+/* ---------- motion ---------- */
+.viz .spin{animation:vz-spin var(--d,6s) linear infinite}
+.viz .spin-slow{animation:vz-spin 40s linear infinite}
+.viz .ex{animation:vz-ex var(--d) cubic-bezier(.37,0,.63,1) infinite alternate}
+.viz .ey{animation:vz-ey var(--d) cubic-bezier(.37,0,.63,1) calc(var(--d) / -2) infinite alternate}
+.viz .in1{animation:vz-in1 var(--loop,5s) ease-out infinite}
+.viz .in2{animation:vz-in2 var(--loop,5s) ease-out infinite}
+.viz .in3{animation:vz-in3 var(--loop,5s) ease-out infinite}
+.viz .in4{animation:vz-in4 var(--loop,5s) ease-out infinite}
+.viz .g1{animation:vz-g1 var(--loop,5s) cubic-bezier(.6,0,.4,1) infinite}
+.viz .g2{animation:vz-g2 var(--loop,5s) cubic-bezier(.6,0,.4,1) infinite}
+.viz .g3{animation:vz-g3 var(--loop,5s) cubic-bezier(.6,0,.4,1) infinite}
+.viz .go{animation:vz-go var(--d,2s) ease-in-out var(--dl,0s) infinite}
+.viz .draw{stroke-dasharray:var(--len);animation:vz-draw var(--loop,5s) ease-in-out infinite}
+.viz .ping{animation:vz-ping var(--d,2.4s) ease-out var(--dl,0s) infinite}
+.viz .blink{animation:vz-blink 1s steps(1) infinite}
+.viz .wave{animation:vz-wave var(--d,3s) linear infinite}
+.viz .pulse-o{animation:vz-pulse 2.4s ease-in-out infinite}
+.viz .throb{animation:vz-throb 2.4s ease-in-out infinite}
+.viz .tick{animation:vz-tick 4s linear infinite}
+.viz .rdx{animation:vz-redux 4s linear infinite}
+.viz .ctx{animation:vz-ctx 2.4s ease-in-out infinite}
+.viz .css1{animation:vz-css1 5s cubic-bezier(.65,0,.35,1) infinite}
+.viz .css2{animation:vz-css2 5s cubic-bezier(.65,0,.35,1) infinite}
+.viz .css3{animation:vz-css3 5s cubic-bezier(.65,0,.35,1) infinite}
+.viz .pin{translate:168px 28px;animation:vz-route 5s ease-in-out infinite}
+.viz .cursor{translate:156px 62px;animation:vz-figma 5s ease-in-out infinite}
+
+@keyframes vz-spin{to{transform:rotate(360deg)}}
+@keyframes vz-ex{from{translate:calc(var(--R) * -1) 0}to{translate:var(--R) 0}}
+@keyframes vz-ey{from{translate:0 calc(var(--ry) * -1)}to{translate:0 var(--ry)}}
+@keyframes vz-in1{0%{opacity:0;translate:0 -5px}10%,82%{opacity:1;translate:0 0}92%,100%{opacity:0;translate:0 0}}
+@keyframes vz-in2{0%,12%{opacity:0;translate:0 -5px}22%,82%{opacity:1;translate:0 0}92%,100%{opacity:0;translate:0 0}}
+@keyframes vz-in3{0%,24%{opacity:0;translate:0 -5px}34%,82%{opacity:1;translate:0 0}92%,100%{opacity:0;translate:0 0}}
+@keyframes vz-in4{0%,36%{opacity:0;translate:0 -5px}46%,82%{opacity:1;translate:0 0}92%,100%{opacity:0;translate:0 0}}
+@keyframes vz-g1{0%{scale:0 1}12%,82%{scale:1 1;opacity:1}92%,100%{scale:1 1;opacity:0}}
+@keyframes vz-g2{0%,12%{scale:0 1}24%,82%{scale:1 1;opacity:1}92%,100%{scale:1 1;opacity:0}}
+@keyframes vz-g3{0%,24%{scale:0 1}36%,82%{scale:1 1;opacity:1}92%,100%{scale:1 1;opacity:0}}
+@keyframes vz-go{0%{translate:0 0;opacity:0}12%,85%{opacity:1}100%{translate:var(--tx,0px) var(--ty,0px);opacity:0}}
+@keyframes vz-draw{0%{stroke-dashoffset:var(--len);opacity:1}60%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes vz-ping{0%{scale:.6;opacity:.7}100%{scale:2.2;opacity:0}}
+@keyframes vz-blink{50%{opacity:0}}
+@keyframes vz-wave{to{translate:-100px 0}}
+@keyframes vz-pulse{50%{opacity:.55}}
+@keyframes vz-throb{50%{scale:1.14}}
+@keyframes vz-tick{0%,22%{fill:var(--brand)}32%,100%{fill:var(--surface)}}
+@keyframes vz-redux{0%{translate:0 0}25%{translate:120px 0}50%{translate:120px 50px}75%{translate:0 50px}100%{translate:0 0}}
+@keyframes vz-ctx{0%{translate:0 0;opacity:0}10%{opacity:1}35%{translate:0 18px}65%{translate:var(--tx) 18px}90%{translate:var(--tx) 40px;opacity:1}100%{translate:var(--tx) 40px;opacity:0}}
+@keyframes vz-css1{0%,18%{translate:0 0}40%,72%{translate:18px -14px}92%,100%{translate:0 0}}
+@keyframes vz-css2{0%,18%{translate:0 0}40%,72%{translate:24px -14px}92%,100%{translate:0 0}}
+@keyframes vz-css3{0%,18%{translate:0 0;rx:4px}40%,72%{translate:-42px 18px;rx:14px}92%,100%{translate:0 0;rx:4px}}
+@keyframes vz-route{0%{translate:30px 74px}16.5%{translate:66px 50px}28.5%{translate:96px 64px}44%{translate:128px 38px}60%,100%{translate:168px 28px}}
+@keyframes vz-figma{0%{translate:56px 70px}30%{translate:120px 50px}55%{translate:146px 34px}75%,100%{translate:156px 62px}}
+
+/* pause every visual while its card is off screen (placed last so it wins) */
+.tk-grid .viz *{animation-play-state:paused}
+.tk-grid .live .viz *{animation-play-state:running}
+
+/* ---------- responsive ---------- */
+@media (max-width:1099px){
+  .panel.half{grid-column:span 12}
+  .tiles[data-n="6"]{--cols:3}
+  .tiles[data-n="4"]{--cols:2}
+  .tk-practice{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .practice-item:nth-child(3){border-top:1px solid var(--border);padding-top:var(--s3)}
+}
+@media (max-width:899px){
+  .toolkit{--gap:20px;--pad:24px}
+  .tk-intro{grid-template-columns:minmax(0,1fr);row-gap:var(--s2)}
+  .tk-lead{padding-bottom:0}
+  .core-card{grid-column:span 12}
+  .core-card .viz{height:190px}
+  .tk-hint{display:none}
+}
+@media (max-width:760px){
+  .tiles[data-n]{--cols:2}
+  .tiles>:last-child:nth-child(odd){grid-column:span 2}
+}
+@media (max-width:600px){
+  .toolkit{--gap:16px;--pad:20px}
+  .tile{--pad:16px}
+  .tile .viz{height:92px}
+  .tk-practice{grid-template-columns:minmax(0,1fr)}
+  .practice-item:nth-child(n){border-top:1px solid var(--border);padding-top:var(--s3)}
+  .practice-item:first-child{border-top:0;padding-top:0}
+  .code{font-size:.64rem}
+}
