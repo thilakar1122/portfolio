@@ -90,7 +90,7 @@
 
 /* ---------- ecosystem panels ---------- */
 .panel{grid-column:span 12;min-width:0;display:flex;flex-direction:column;padding:var(--pad);border:1px solid var(--border);border-radius:24px;
-  background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
   transition:translate .6s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
 .panel.half{grid-column:span 6}
 .panel-head{display:flex;gap:.9rem;align-items:baseline;margin-bottom:var(--s3)}

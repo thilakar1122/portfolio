@@ -16,6 +16,7 @@
   .hero-photo{height:clamp(320px,52svh,520px)}
 }
 @media (max-width:600px){
+  .hero-stage .orbit,.hero-stage .orbit-chips{display:none}
   .about-points{grid-template-columns:minmax(0,1fr)}
   .tilt{padding:.9rem}
   .duration{margin-left:0;width:100%}

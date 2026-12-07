@@ -24,13 +24,12 @@
   h.innerHTML = [...h.children].map(el => wrapWords(el.textContent, el.className)).filter(Boolean).join("<br>");
   if (reduced) { loader.remove(); root.classList.add("ready"); }
   else {
-    const start = performance.now(), num = $("#loadNum"), bar = $("#loadBar");
-    const tick = now => {
-      const p = Math.min(1, (now - start) / 1100);
-      num.textContent = Math.round(p * 100); bar.style.transform = `scaleX(${p})`;
-      p < 1 ? requestAnimationFrame(tick) : enter();
-    };
-    requestAnimationFrame(tick);
+    /* timer + CSS transition: no per-frame JS, and never held up by a busy main thread */
+    const num = $("#loadNum"), bar = $("#loadBar");
+    bar.style.transition = "transform .5s ease-out";
+    requestAnimationFrame(() => { bar.style.transform = "scaleX(1)"; });
+    [25, 50, 75].forEach((v, i) => setTimeout(() => { num.textContent = v; }, (i + 1) * 120));
+    setTimeout(() => { num.textContent = 100; enter(); }, 500);
   }
 
   /* ---------- rotating roles ---------- */
@@ -66,7 +65,7 @@
 
   /* ---------- pointer effects (mouse only) ---------- */
   if (fine && !reduced) {
-    const cursor = $("#cursor"); let x = -100, y = -100, cx = x, cy = y, running = false;
+    const cursor = $("#cursor"); let x = -100, y = -100, cx = x, cy = y, running = false, wasBig = false, shown = false;
     const loop = () => {
       cx += (x - cx) * .2; cy += (y - cy) * .2;
       cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`;
@@ -74,8 +73,9 @@
     };
     addEventListener("pointermove", e => {
       x = e.clientX; y = e.clientY;
-      root.style.setProperty("--px", x + "px"); root.style.setProperty("--py", y + "px");
-      cursor.classList.add("on"); cursor.classList.toggle("big", !!e.target.closest("a,button,.bx"));
+      const big = !!e.target.closest("a,button,.bx");
+      if (big !== wasBig) { wasBig = big; cursor.classList.toggle("big", big); }
+      if (!shown) { shown = true; cursor.classList.add("on"); }
       if (!running) { running = true; requestAnimationFrame(loop); }
     }, { passive: true });
     $$(".magnetic").forEach(el => {
@@ -108,19 +108,21 @@
         const a = t + i * 2 * Math.PI / n, cos = Math.cos(a), sin = Math.sin(a), depth = (sin + 1) / 2;
         c.style.transform = `translate(${cx + rx * cos}px,${cy + ry * sin}px) translate(-50%,-50%) rotateY(${-cos * 20}deg) scale(${.8 + .2 * depth})`;
         c.style.opacity = (.45 + .55 * depth).toFixed(3);
-        c.style.zIndex = sin < 0 && Math.abs(cos) < .45 ? 0 : 3;   // behind the photo only near the back centre
+        const z = sin < 0 && Math.abs(cos) < .45 ? "0" : "3";      // behind the photo only near the back centre
+        if (c.style.zIndex !== z) c.style.zIndex = z;
       });
     };
     const frame = now => {
       t += Math.min(50, now - (last || now)) * 2 * Math.PI / period; last = now;
       place();
-      if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+      if (visible && !document.hidden && shown()) raf = requestAnimationFrame(frame);
       else { raf = 0; last = 0; }
     };
-    const resume = () => { if (!reduced && !raf && visible && !document.hidden) raf = requestAnimationFrame(frame); };
+    const shown = () => chips[0].offsetParent !== null;          // hidden on phones via CSS
+    const resume = () => { if (!reduced && !raf && visible && !document.hidden && shown()) raf = requestAnimationFrame(frame); };
     const refit = () => { measure(); place(); };
     refit();
-    addEventListener("resize", refit);
+    addEventListener("resize", () => { refit(); resume(); });
     document.fonts?.ready.then(refit);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; resume(); }).observe(stage);
     document.addEventListener("visibilitychange", resume);

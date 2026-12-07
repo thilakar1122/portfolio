@@ -18,10 +18,11 @@
 /* status badges */
 .pj-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .6rem;border-radius:999px;font:600 .72rem var(--body);letter-spacing:.02em;border:1px solid var(--border)}
 .pj-badge.live{color:var(--violet-text);background:color-mix(in srgb,var(--violet) 14%,transparent);border-color:color-mix(in srgb,var(--violet) 35%,transparent)}
-.pj-badge.live i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 var(--cyan);animation:pj-live 2s infinite}
+.pj-badge.live i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.pj-badge.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--cyan);animation:pj-live 2s infinite}
 .pj-badge.internal{color:var(--muted);background:var(--surface-2)}
 .pj-badge svg{width:12px;height:12px}
-@keyframes pj-live{70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes pj-live{from{transform:scale(1);opacity:.6}70%,to{transform:scale(2.6);opacity:0}}
 
 /* all projects */
 .pj-all{margin-top:clamp(4rem,9vw,7rem)}
@@ -66,7 +67,7 @@
 .p-bg{fill:var(--surface)}
 .p-panel{fill:var(--surface-2)}
 .p-surface{fill:var(--surface)}
-.p-shadow{filter:drop-shadow(0 6px 10px #1f3b2d33)}
+.p-shadow{stroke:var(--border);stroke-width:1}
 .p-line{stroke:var(--border);stroke-width:1.2;fill:none}
 .p-d1{fill:#e8826f}.p-d2{fill:#e6be5a}.p-d3{fill:#7bbf84}
 .p-acc{fill:var(--violet)}
