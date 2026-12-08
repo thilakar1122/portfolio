@@ -29,7 +29,7 @@ window.SITE = {
   /* About: written for recruiters. Summary, what I bring, and quick facts (built from the fields above). */
   about: {
     summary: "React developer with 3+ years of experience building fast, responsive web apps: real-time tracking dashboards, IoT portals and the reusable components behind them.",
-    detail: "At KritiLabs Technologies since February 2023, I turn Figma designs into production React interfaces, connect them to REST and WebSocket APIs, and keep them fast with lazy loading and code splitting. I work closely with designers and backend developers, and I help new interns get up to speed.",
+    detail: "At KritiLabs Technologies since 2023, I turn Figma designs into production React interfaces, connect them to REST and WebSocket APIs, and keep them fast with lazy loading and code splitting. I work closely with designers and backend developers, and I help new interns get up to speed.",
     highlights: [
       "Built a shared React component library used across 10+ production apps",
       "95%+ fidelity from Figma designs to working UI",

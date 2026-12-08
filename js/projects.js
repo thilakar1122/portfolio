@@ -1,7 +1,7 @@
 /* Projects: featured case studies with animated design mockups, plus every project grouped as Live or Internal.
    Client names are deliberately never shown, and repository names are not shown either (several contain client names).
    The mockups are drawn here as SVG with sample data only: no real screens, client names or customer data.
-   VERIFY the titles and one-line descriptions below; most were written from the project names alone. */
+   VERIFY the titles, one-line descriptions and stacks below; most were written from the project names alone. */
 (() => {
   const PROJECTS = [
     /* ---- Live: featured (top three, shown with animated mockups) ---- */
@@ -11,69 +11,69 @@
       problem:"Operators need to see where vehicles are now, where they have been, and when something needs attention.",
       solution:"A React dashboard with Leaflet.js maps, fed by live API data and styled with Tailwind to stay usable on any device.",
       features:["Live vehicle tracking","Route history","Alerts","Responsive across devices"],
-      stack:["React","Leaflet.js","Tailwind CSS","REST APIs"] },
+      stack:["React","Redux","Leaflet.js","WebSocket","Tailwind CSS","REST APIs"] },
     { id:"vaiot", status:"live", featured:true, art:"vision", icon:"cctv", domain:"AI video analytics",
       title:"VAIOT: AI & IoT Video Analytics",
       description:"Contributed to an AI-powered video analytics dashboard with live event feeds and device status widgets.",
       problem:"Detected events and device health need to be visible together, as they happen.",
       solution:"Added live event feeds and device status widgets, and made the dashboard responsive with React Hooks and Tailwind.",
       features:["Live event feed","Device status widgets","Fully responsive layout"],
-      stack:["React","React Hooks","Tailwind CSS"] },
+      stack:["React","React Hooks","Context API","WebSocket","Tailwind CSS","REST APIs"] },
     { id:"als-tracker", status:"live", featured:true, art:"lock", icon:"lock-keyhole", domain:"Secure transport",
       title:"Advance Locking System: Trip Tracker",
       description:"A smart lock portal where users follow trips and lock or unlock remotely using an OTP.",
       problem:"Locks on the move have to be controlled remotely without giving up verification.",
       solution:"A React front end with OTP-based lock actions, real-time lock status and live trip progress.",
       features:["Remote lock and unlock","OTP verification","Real-time lock status","Trip tracking"],
-      stack:["React","Bootstrap","REST APIs"] },
+      stack:["React","Context API","Leaflet.js","Bootstrap","REST APIs"] },
 
     /* ---- Live ---- */
     { id:"live-fuel", status:"live", icon:"fuel", domain:"Oil & Gas",
       title:"Secure Fuel Transport Portal",
       description:"Customer-facing portal for an oil and gas client to monitor secured fuel transport in real time.",
-      stack:["React"] },
+      stack:["React","Redux","Leaflet.js","WebSocket","Tailwind CSS","REST APIs"] },
     { id:"live-lock-og", status:"live", icon:"shield-check", domain:"Oil & Gas",
       title:"Locking System Console",
       description:"Live deployment of the locking system for an oil and gas client: lock status, trips and access control.",
-      stack:["React"] },
+      stack:["React","Context API","Leaflet.js","Bootstrap","REST APIs"] },
     { id:"live-retail", status:"live", icon:"gauge", domain:"Fuel retail",
       title:"Fuel Retail Operations Dashboard",
       description:"Live dashboard for a fuel retail client to follow deliveries and secured operations.",
-      stack:["React"] },
+      stack:["React","Redux","Leaflet.js","Tailwind CSS","REST APIs"] },
 
     /* ---- Internal ---- */
     { id:"int-lock-assets", status:"internal", icon:"package", domain:"Asset management",
       title:"Lock Asset Inventory",
       description:"Registers locking devices and tracks each one through its lifecycle.",
-      stack:["React"] },
+      stack:["React","Context API","Bootstrap","REST APIs"] },
     { id:"int-lock-og", status:"internal", icon:"sliders-horizontal", domain:"Oil & Gas",
       title:"Locking System Admin: Oil & Gas",
       description:"Admin console used to configure and support an oil and gas locking deployment.",
-      stack:["React"] },
+      stack:["React","Redux","Bootstrap","REST APIs"] },
     { id:"int-lock-ent", status:"internal", icon:"lock", domain:"Enterprise",
       title:"Locking System Admin: Enterprise",
       description:"Admin console for an enterprise locking deployment.",
-      stack:["React"] },
+      stack:["React","Context API","Bootstrap","REST APIs"] },
     { id:"int-lock-rail", status:"internal", icon:"train-front", domain:"Rail",
       title:"Locking System for Rail",
       description:"Console that adapts the locking system to rail operations.",
-      stack:["React"] },
+      stack:["React","Context API","Leaflet.js","Bootstrap","REST APIs"] },
     { id:"int-ams", status:"internal", icon:"building-2", domain:"Asset management",
       title:"Asset Management Portal",
       description:"Tracks company assets, where they are and who they are assigned to.",
-      stack:["React"] },
+      stack:["React","Redux","Bootstrap","REST APIs"] },
     { id:"int-cms", status:"internal", icon:"layout-dashboard", domain:"Operations",
       title:"CMS Portal",
       description:"Internal management interface built on the shared component library.",
-      stack:["React"] },
+      stack:["React","Context API","Tailwind CSS","REST APIs"] },
     { id:"int-hrms", status:"internal", icon:"users", domain:"People",
       title:"HR Management System",
       description:"Employee records, attendance and leave in one internal portal.",
-      stack:["React"] },
+      stack:["React","Redux","Bootstrap","REST APIs"] },
     { id:"int-pms", status:"internal", icon:"kanban", domain:"Operations",
       title:"PMS Portal",
       description:"Internal portal for planning and tracking work.",
-      stack:["React"] }
+      stack:["React","Context API","Tailwind CSS","REST APIs"] }
   ];
   window.PROJECTS = PROJECTS;
 
@@ -207,8 +207,7 @@
 
   /* ================= render ================= */
   const track = document.querySelector("#projectTrack");
-  const groupsEl = document.querySelector("#projectGroups");
-  const filters = document.querySelector("#projectFilters");
+  const stackEl = document.querySelector("#projectStack");
   const modal = document.querySelector("#modal");
   if (!track) return;
 
@@ -232,41 +231,19 @@
       </div>
     </article>`).join("");
 
-  if (groupsEl) {
-    groupsEl.innerHTML = GROUPS.map(g => {
-      const items = PROJECTS.filter(p => p.status === g.key);
-      return `
-      <section class="pj-group" data-group="${g.key}" aria-labelledby="pg-${g.key}">
-        <header class="pj-group-head">
-          <span class="pj-group-ico ${g.key}"><i data-lucide="${g.icon}" aria-hidden="true"></i></span>
-          <div><h4 id="pg-${g.key}">${g.title} <span class="pj-count">${items.length}</span></h4><p>${g.text}</p></div>
-        </header>
-        <ul class="pj-grid">${items.map(p => `
-          <li class="pj-card${p.featured ? " is-featured" : ""}">
-            <div class="pj-card-top"><span class="pj-ico"><i data-lucide="${p.icon}" aria-hidden="true"></i></span>${badge(p.status)}</div>
-            <h5>${esc(p.title)}</h5>
-            <p>${esc(p.description)}</p>
-            <div class="pj-card-foot"><span class="pj-domain">${esc(p.domain)}</span>${p.featured ? `<a class="pj-jump" href="#p-${p.id}">Featured <span aria-hidden="true">↑</span></a>` : ""}</div>
-          </li>`).join("")}
-        </ul>
-      </section>`;
-    }).join("");
-
-    const count = k => PROJECTS.filter(p => !k || p.status === k).length;
-    [["All", ""], ["Live", "live"], ["Internal", "internal"]].forEach(([label, key], i) => {
-      const b = document.createElement("button");
-      b.className = "filter"; b.setAttribute("aria-pressed", i === 0);
-      b.innerHTML = `${label} <span class="pj-count">${count(key)}</span>`;
-      b.onclick = () => {
-        filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-        groupsEl.querySelectorAll(".pj-group").forEach(el => {
-          el.hidden = !!key && el.dataset.group !== key;
-          if (!el.hidden) el.querySelectorAll(".pj-card").forEach((c, j) => { c.classList.remove("enter"); void c.offsetWidth; c.style.setProperty("--d", j * 40 + "ms"); c.classList.add("enter"); });
-        });
-        document.dispatchEvent(new CustomEvent("projects:changed"));
-      };
-      filters.append(b);
-    });
+  /* ---- all projects: one stack of cards that opens a one-line list ---- */
+  const count = k => PROJECTS.filter(p => !k || p.status === k).length;
+  if (stackEl) {
+    stackEl.innerHTML = `
+      <button class="pj-stack" type="button" data-list aria-haspopup="dialog">
+        <span class="pj-stack-layer l2" aria-hidden="true"></span><span class="pj-stack-layer l1" aria-hidden="true"></span>
+        <span class="pj-stack-front">
+          <span class="pj-stack-icons" aria-hidden="true">${PROJECTS.slice(0, 6).map(p => `<span class="pj-ico"><i data-lucide="${p.icon}"></i></span>`).join("")}<span class="pj-ico more">+${PROJECTS.length - 6}</span></span>
+          <span class="pj-stack-title">${PROJECTS.length} projects</span>
+          <span class="pj-stack-meta">${badge("live")} ${count("live")} live with customers <span aria-hidden="true">·</span> ${badge("internal")} ${count("internal")} internal platforms</span>
+          <span class="pj-stack-cta">View all projects <span aria-hidden="true">→</span></span>
+        </span>
+      </button>`;
   }
 
   /* mockups only animate while visible, and stay still for reduced motion */
@@ -284,25 +261,77 @@
     document.querySelectorAll(".pa.on").forEach(svg => { try { document.hidden ? svg.pauseAnimations() : svg.unpauseAnimations(); } catch {} });
   });
 
-  /* Native <dialog> gives focus trapping, Esc and focus return. */
+  /* Native <dialog> gives focus trapping, Esc and focus return.
+     One dialog, two views: the one-line project list, and a single project. */
+  const content = modal.querySelector(".modal-content");
+  let filter = "", fromList = false, lastId = "";
+  const icons = () => { try { window.lucide?.createIcons(); } catch {} };
+  const open = () => { if (!modal.open) { modal.showModal(); window.lenis?.stop(); document.documentElement.classList.add("locked"); } modal.scrollTop = 0; };
+
+  const showList = () => {
+    fromList = true;
+    const tabs = [["All", ""], ["Live", "live"], ["Internal", "internal"]].map(([l, k]) =>
+      `<button class="filter" type="button" data-filter="${k}" aria-pressed="${filter === k}">${l} <span class="pj-count">${count(k)}</span></button>`).join("");
+    const groups = GROUPS.filter(g => !filter || g.key === filter).map(g => `
+      <section class="pj-list-group" aria-labelledby="lg-${g.key}">
+        <h4 id="lg-${g.key}">${g.title} <span class="pj-count">${count(g.key)}</span></h4>
+        <ul class="pj-list">${PROJECTS.filter(p => p.status === g.key).map(p => `
+          <li><button class="pj-row" type="button" data-view="${p.id}">
+            <span class="pj-ico"><i data-lucide="${p.icon}" aria-hidden="true"></i></span>
+            <span class="pj-row-title">${esc(p.title)}${p.featured ? ` <span class="pj-star">Featured</span>` : ""}</span>
+            <span class="pj-row-domain">${esc(p.domain)}</span>
+            <span class="pj-row-go" aria-hidden="true">›</span>
+          </button></li>`).join("")}
+        </ul>
+      </section>`).join("");
+    content.innerHTML = `
+      <h3 id="modalTitle" class="pj-list-title">All projects</h3>
+      <p class="note">${count("live")} live with customers and ${count("internal")} internal platforms.</p>
+      <div class="filters pj-list-tabs" role="group" aria-label="Filter projects">${tabs}</div>
+      ${groups}`;
+    icons(); open();
+    (content.querySelector(`[data-view="${lastId}"]`) || content.querySelector(".filter[aria-pressed=true]")).focus();
+  };
+
+  const showProject = (id, viaList) => {
+    const p = PROJECTS.find(x => x.id === id); if (!p) return;
+    fromList = viaList; lastId = id;
+    const back = viaList ? `<button class="pj-back" type="button" data-list>← All projects</button>` : "";
+    content.innerHTML = p.art ? `
+      ${back}
+      <div class="pa-frame">${mockup(p)}</div>
+      <p class="note">Animated design mockup with sample data. Client names and real data are kept private.</p>
+      <p class="pj-meta">${badge(p.status)}<span>${esc(p.domain)}</span></p>
+      <h3 id="modalTitle">${esc(p.title)}</h3><p>${esc(p.description)}</p>
+      <h4>Problem</h4><p>${esc(p.problem)}</p><h4>Solution</h4><p>${esc(p.solution)}</p>
+      <h4>Key features</h4><ul class="features">${list(p.features)}</ul>
+      <h4>Technology</h4><ul class="chips">${list(p.stack)}</ul>` : `
+      ${back}
+      <div class="pj-detail">
+        <span class="pj-ico lg"><i data-lucide="${p.icon}" aria-hidden="true"></i></span>
+        <p class="pj-meta">${badge(p.status)}<span>${esc(p.domain)}</span></p>
+        <h3 id="modalTitle">${esc(p.title)}</h3>
+        <p class="pj-detail-text">${esc(p.description)}</p>
+        <h4>Technology</h4><ul class="chips">${list(p.stack)}</ul>
+        <p class="note">${p.status === "live" ? "Live with a customer." : "Used by internal teams."}</p>
+      </div>`;
+    const svg = content.querySelector(".pa");
+    if (svg) reduced ? still(svg) : play(svg, true);
+    icons(); open();
+    (content.querySelector(".pj-back") || modal.querySelector("[data-close]")).focus();
+  };
+
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-open]");
-    if (t) {
-      const p = PROJECTS.find(x => x.id === t.dataset.open);
-      modal.querySelector(".modal-content").innerHTML = `
-        <div class="pa-frame">${mockup(p)}</div>
-        <p class="note">Animated design mockup with sample data. Client names and real data are kept private.</p>
-        <h3 id="modalTitle">${esc(p.title)}</h3><p>${esc(p.description)}</p>
-        <h4>Problem</h4><p>${esc(p.problem)}</p><h4>Solution</h4><p>${esc(p.solution)}</p>
-        <h4>Key features</h4><ul class="features">${list(p.features)}</ul>
-        <h4>Technology</h4><ul class="chips">${list(p.stack)}</ul>`;
-      const svg = modal.querySelector(".pa");
-      reduced ? still(svg) : play(svg, true);
-      modal.showModal(); window.lenis?.stop(); document.documentElement.classList.add("locked");
-    }
+    const t = e.target.closest("[data-open],[data-list],[data-view],[data-filter]");
+    if (t?.dataset.open) showProject(t.dataset.open, false);
+    else if (t?.hasAttribute("data-list")) showList();
+    else if (t?.dataset.view) showProject(t.dataset.view, true);
+    else if (t && t.dataset.filter !== undefined) { filter = t.dataset.filter; lastId = ""; showList(); content.querySelector(`[data-filter="${filter}"]`).focus(); }
     if (e.target === modal || e.target.closest("[data-close]")) modal.close();
   });
-  modal.addEventListener("close", () => { window.lenis?.start(); document.documentElement.classList.remove("locked"); });
+  /* Esc inside a project opened from the list goes back to the list first */
+  modal.addEventListener("cancel", e => { if (fromList && content.querySelector(".pj-back")) { e.preventDefault(); showList(); } });
+  modal.addEventListener("close", () => { window.lenis?.start(); document.documentElement.classList.remove("locked"); filter = ""; lastId = ""; fromList = false; });
 
   if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
     track.querySelectorAll(".tilt").forEach(el => {
